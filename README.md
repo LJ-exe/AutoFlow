@@ -1,4 +1,4 @@
-# AutoFlow# AutoFlow ERP
+# AutoFlow ERP
 
 Application mobile de gestion des garages automobiles.  
 React Native (Expo) + Node.js/Express + MySQL/Prisma.
@@ -11,8 +11,7 @@ React Native (Expo) + Node.js/Express + MySQL/Prisma.
 |-------|---------|
 | Node.js | ≥ 18 |
 | MySQL | ≥ 8.0 |
-| npm | ≥ 9 |
-| Expo CLI | `npm install -g expo-cli` |
+| npm | ≥ 9 (fourni avec Node.js) |
 
 ---
 
@@ -33,14 +32,14 @@ npm install
 # Créer la base de données MySQL (depuis MySQL CLI)
 # CREATE DATABASE autoflow_erp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-# Exécuter les migrations Prisma
-npx prisma migrate dev --name init
+# Appliquer les migrations du projet
+npm run prisma:migrate
 
 # Générer le client Prisma
-npx prisma generate
+npm run prisma:generate
 
 # Peupler avec les données de démonstration
-npx ts-node prisma/seed.ts
+npm run prisma:seed
 
 # Lancer en mode développement
 npm run dev
@@ -69,10 +68,10 @@ cp .env.example .env
 npm install
 
 # Lancer Expo sur le réseau local pour Expo Go
-npx expo start 
+npm run start
 ```
 
-Le téléphone et l'ordinateur doivent être sur le même Wi-Fi. Le client mobile détecte l'adresse LAN utilisée par Expo; ne configurez pas `localhost` pour un appareil physique. L'API backend doit aussi être démarrée dans un autre terminal.
+Le téléphone et l'ordinateur doivent être sur le même Wi-Fi. Le client mobile détecte l'adresse LAN utilisée par Expo; ne configurez pas `localhost` pour un appareil physique. L'API backend doit aussi être démarrée dans un autre terminal. Pour lancer la version web, utilisez `npm run web` à la place.
 
 ---
 
@@ -98,21 +97,22 @@ Les comptes mécaniciens créés par l’administrateur utilisent l’adresse em
 AutoFlow/
 ├── backend/                 # API REST Node.js/Express/Prisma
 │   ├── prisma/
-│   │   ├── schema.prisma    # Modèle de données complet (20+ entités)
+│   │   ├── migrations/      # Historique des migrations SQL
+│   │   ├── schema.prisma    # Modèle de données
 │   │   └── seed.ts          # Données de démonstration
 │   └── src/
-│       ├── modules/         # 14 modules ERP (un dossier par module)
+│       ├── modules/         # Modules métier et routes API
 │       ├── middleware/       # Auth JWT, validation, erreurs
 │       ├── utils/           # Réponses API, générateurs
 │       └── app.ts           # Point d'entrée Express
 │
 └── mobile/                  # Application React Native/Expo
     ├── app/
-    │   ├── (auth)/          # Login, Register, Forgot Password
-    │   └── (tabs)/          # 14 écrans principaux (file-based routing)
+    │   ├── (auth)/          # Connexion, inscription, mot de passe oublié
+    │   └── (tabs)/          # Écrans métier (Expo Router)
     ├── components/ui/        # Composants réutilisables
-    ├── services/api.ts       # Tous les appels API typés
-    ├── stores/               # Zustand (auth, notifications)
+    ├── services/api.ts       # Accès à l'API
+    ├── stores/               # État local (authentification, notifications)
     └── constants/            # Couleurs, typographie, layout
 ```
 
@@ -141,44 +141,35 @@ AutoFlow/
 | POST | /api/v1/client-space/invoices/:id/simulate-payment | Paiement de démonstration d’une facture appartenant au client connecté |
 | PATCH | /api/v1/suppliers/orders/:id/receive | Réception commande (↔ stock auto) |
 | GET | /api/v1/dashboard/admin | KPIs et statistiques |
+| GET | /api/v1/finances/expenses | Liste des dépenses |
+| GET | /api/v1/finances/debts | Dettes fournisseurs |
+| GET | /api/v1/logbook/:vehicleId | Carnet d’entretien d’un véhicule |
 
 ---
 
-## Fonctionnalités V1 (implémentées)
+## État d'avancement
 
-- ✅ Authentification JWT avec 5 rôles
-- ✅ Gestion des clients (CRUD + historique)
-- ✅ Gestion des véhicules (QR code, carnet d'entretien)
-- ✅ Rendez-vous avec détection de conflits
-- ✅ Diagnostics automobiles
-- ✅ Réparations avec priorité, consommation automatique du stock et validation finale
-- ✅ **Validation de la réparation → facture payable dans l’espace admin et client**
-- ✅ Affectation des mécaniciens
-- ✅ **Interconnexion stock automatique** : ajout pièce → déduction stock → alerte seuil
-- ✅ Gestion du stock avec alertes
-- ✅ Fournisseurs et bons de commande
-- ✅ **Réception commande → entrée stock automatique**
-- ✅ Devis avec lignes, calculs automatiques, acceptation/refus
-- ✅ **Devis accepté → ordre de réparation automatique**
-- ✅ Facturation émise à la validation, paiements partiels et suivi des impayés
-- ✅ Paiements partiels et suivi des impayés
-- ✅ Tableau de bord KPIs (CA, alertes, statistiques)
-- ✅ Notifications in-app
-- ✅ Interface mobile complète (14 écrans, navigation par rôle)
+Le projet comprend les principaux parcours d'un ERP de garage et peut être lancé en environnement de démonstration avec les données de seed. Le backend expose les modules d'authentification, clients, véhicules, rendez-vous, diagnostics, réparations, employés, stock, fournisseurs, devis, factures, notifications, tableau de bord, finances, espace client et carnet d'entretien.
 
-## V2 (prochaine itération)
-- Espace client complet
-- Export PDF des factures (Expo Print)
-- Scan QR codes/codes-barres (Expo Camera)
-- Gestion financière détaillée
-- Notifications push (Expo Notifications)
+### Fonctionnalités intégrées
 
-## V3 (évolution)
-- Reconnaissance de plaques (OCR)
-- Assistant diagnostic IA (Python)
-- Maintenance préventive intelligente
-- Mode hors connexion (SQLite)
+- Authentification JWT et accès par rôle (administrateur, réception, mécanicien, stock et client).
+- Gestion des clients, véhicules, rendez-vous et diagnostics.
+- Suivi des réparations, affectation des mécaniciens et historique d'entretien.
+- Devis avec calcul des lignes, réponse du client et création d'une réparation après acceptation.
+- Facturation, paiements partiels et suivi des montants restant dus.
+- Mouvements de stock liés aux réparations et à la réception des commandes fournisseurs, avec alertes de stock bas.
+- Tableau de bord administratif et gestion financière : dépenses, dettes fournisseurs et charges récurrentes.
+- Espace client pour consulter les informations et répondre aux devis. Le paiement de facture est une simulation : aucun paiement réel n'est effectué.
+- Notifications consultables dans l'application (elles ne sont pas des notifications push).
+- Scanner caméra de codes QR et codes-barres, avec recherche de véhicule par immatriculation et de pièce par donnée scannée.
+
+### À finaliser avant un déploiement réel
+
+- Connecter un prestataire de paiement : le paiement actuel est uniquement simulé.
+- Mettre en place les notifications push et un processus de déploiement/validation en production.
+- Remplacer les mots de passe partagés de démonstration décrits ci-dessus par une procédure individuelle et sécurisée.
+- Finaliser l'intégration de l'export PDF dans les parcours de l'application et compléter les tests automatisés.
+- Les fonctions avancées d'OCR, de diagnostic assisté par IA et de fonctionnement hors connexion ne font pas partie des parcours actuellement exposés.
 
 ---
-
- 
