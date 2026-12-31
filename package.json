@@ -1,0 +1,17 @@
+{
+  "name": "autoflow",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix mobile start",
+    "android": "npm --prefix mobile run android",
+    "ios": "npm --prefix mobile run ios",
+    "web": "npm --prefix mobile run web"
+  },
+  "dependencies": {
+    "expo": "^58.1.5"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

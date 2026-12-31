@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "AutoFlow ERP",
+    "slug": "autoflow-erp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.autoflow.erp"
+    },
+    "android": {
+      "package": "com.autoflow.erp",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F2D55"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "AutoFlow a besoin de la caméra pour scanner les plaques et QR codes."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0F2D55"
+        }
+      ],
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "scheme": "autoflow"
+  }
+}
