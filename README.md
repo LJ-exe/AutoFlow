@@ -1,4 +1,4 @@
-# AutoFlow ERP
+# AutoFlow# AutoFlow ERP
 
 Application mobile de gestion des garages automobiles.  
 React Native (Expo) + Node.js/Express + MySQL/Prisma.
@@ -69,7 +69,7 @@ cp .env.example .env
 npm install
 
 # Lancer Expo sur le réseau local pour Expo Go
-npx expo start --lan
+npx expo start 
 ```
 
 Le téléphone et l'ordinateur doivent être sur le même Wi-Fi. Le client mobile détecte l'adresse LAN utilisée par Expo; ne configurez pas `localhost` pour un appareil physique. L'API backend doit aussi être démarrée dans un autre terminal.
@@ -181,5 +181,4 @@ AutoFlow/
 
 ---
 
-*AutoFlow ERP — Année universitaire 2026–2027*  
-*Naoui Abdelghafour · Laraqui Jad · Abdelmoula Moncef · Mohydine Mohammed Amine*
+ 
